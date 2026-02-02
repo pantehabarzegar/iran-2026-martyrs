@@ -1,0 +1,304 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-fa="یاد شهدای انقلاب ۱۴۰۴-۱۴۰۵" data-en="In Memory of Martyrs of Iran 2026 Revolution">یاد شهدای انقلاب ۱۴۰۵ | Martyrs of Iran 2026 Revolution</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #c8102e;
+      --light: #f8f9fa;
+      --dark: #222;
+      --gold: #f1c40f;
+    }
+header {
+  background: linear-gradient(to bottom, #239f40, #fff, #c8102e);
+  color: #000;  /* ← سیاه برای متن اصلی – خواناتر */
+  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+header h1,
+header .pahlavi,
+header img.flag {  /* پرچم رو هم اگر لازم بود */
+  color: #000;     /* سیاه */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);  /* سایه تیره برای کنتراست بهتر */
+}
+
+header h1 {
+  font-size: 2.8rem;  /* کمی بزرگ‌تر اگر خواستی */
+  margin: 0.8rem 0;
+  font-weight: bold;
+}
+
+header .pahlavi {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--light);
+      color: var(--dark);
+      direction: rtl;
+      text-align: right;
+    }
+    .en { direction: ltr; text-align: left; }
+    #lang-splash {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, #239f40, #fff, #c8102e);
+      color: rgb(136, 43, 43);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease;
+    }
+    #lang-splash.hidden { opacity: 0; pointer-events: none; }
+    .splash-title { font-size: 3rem; margin-bottom: 3rem; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid white;
+      color: rgb(255, 255, 255);
+      padding: 1.5rem 3rem;
+      font-size: 1.8rem;
+      margin: 1.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 280px;
+      backdrop-filter: blur(5px);
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.4); transform: scale(1.08); }
+    header { background: linear-gradient(to bottom, #239f40, #fff, #c8102e); color: white; text-align: center; padding: 2rem 1rem; position: relative; }
+    .flag { width: 180px; height: auto; margin: 1rem auto; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+    h1 { margin: 0.5rem; font-size: 2.4rem; }
+    .pahlavi { font-size: 1.3rem; margin: 1rem; font-weight: bold; }
+    .lang-toggle { position: absolute; top: 1rem; left: 1rem; background: rgba(255,255,255,0.25); border: none; color: white; padding: 0.6rem 1rem; border-radius: 6px; cursor: pointer; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    #search { width: 100%; padding: 1rem; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 8px; margin-bottom: 1.5rem; }
+    .provinces-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .province-card { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 1.2rem; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+    .province-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .count-badge { position: absolute; top: -10px; right: -10px; background: var(--primary); color: white; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; border: 2px solid white; }
+    #martyrs-list { margin-top: 2.5rem; display: none; }
+    .martyr { background: white; border-radius: 12px; padding: 1.2rem; margin-bottom: 1.2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+    .martyr img { width: 140px; height: 140px; object-fit: cover; border-radius: 12px; border: 3px solid #eee; }
+    .martyr-info { flex: 1; }
+    .martyr-name { font-size: 1.4rem; margin: 0; color: var(--primary); }
+    .martyr-caption { color: #555; margin: 0.6rem 0; }
+    footer { text-align: center; padding: 2rem; color: #777; border-top: 1px solid #ddd; margin-top: 3rem; }
+    @media (max-width: 600px) {
+      .splash-title { font-size: 2.2rem; }
+      .lang-btn { font-size: 1.4rem; padding: 1rem 2rem; min-width: 220px; }
+      h1 { font-size: 1.8rem; }
+      .martyr { flex-direction: column; text-align: center; }
+      .martyr img { width: 120px; height: 120px; }
+    }
+    .lang-toggle {
+    position: fixed;              /* ← تغییر مهم */
+    top: 1rem;
+    right: 1rem;                  /* می‌تونی left:1rem; هم بذاری */
+    z-index: 10000;               /* بالاتر از splash */
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: rgb(19, 10, 10);
+    padding: 0.7rem 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s;
+  }
+
+  .lang-toggle:hover {
+    background: rgba(0,0,0,0.6);
+  }
+
+  body.en .lang-toggle {
+    right: auto;
+    left: 1rem;
+  }
+  </style>
+</head>
+<body>
+
+<div id="lang-splash">
+  <h1 class="splash-title" data-fa="انتخاب زبان" data-en="Choose Language"></h1>
+  <button class="lang-btn" onclick="selectLang('fa')">فارسی</button>
+  <button class="lang-btn" onclick="selectLang('en')">English</button>
+</div>
+
+<button class="lang-toggle" onclick="toggleLang()">English</button>
+
+<header>
+  <img src="flag.jpg" alt="پرچم شیر و خورشید | Lion and Sun Flag" class="flag"/>
+  <h1 data-fa="یاد جاویدنام‌های انقلاب ایران ۱۴۰۵" data-en="In Memory of the Martyrs of Iran 2026 Revolution"></h1>
+  <div class="pahlavi" data-fa="رضا پهلوی - آلترناتیو دموکراتیک برای آینده ایران" data-en="Reza Pahlavi - Democratic Alternative for Iran's Future"></div>
+</header>
+
+<div class="container">
+  <input type="text" id="search" data-fa-placeholder="جستجوی نام شهدا یا استان..." data-en-placeholder="Search by martyr name or province..."/>
+
+  <div class="provinces-grid" id="provinces"></div>
+
+  <div id="martyrs-list">
+    <h2 id="province-title"></h2>
+    <div id="martyrs-container"></div>
+  </div>
+</div>
+
+<footer data-fa="این وبسایت به یاد جاویدنام‌های اعتراضات سراسری ایران در زمستان ۱۴۰۵ ساخته شده است." data-en="This website is dedicated to the memory of those killed in Iran's nationwide protests in winter 2025-2026.">
+</footer>
+
+<script>
+const data = {
+  provinces: [
+    { name: "البرز", en: "Alborz", count: 3200, martyrs: [
+      { name: "نمونه شهید ۱ البرز", en: "Example Martyr Alborz 1", caption: "کشته شده با تیر مستقیم در کرج", photo: "https://via.placeholder.com/140?text=البرز1" },
+      // martyrs واقعی اضافه کن
+    ]},
+    { name: "اردبیل", en: "Ardabil", count: 150, martyrs: [] },
+    { name: "بوشهر", en: "Bushehr", count: 80, martyrs: [] },
+    { name: "چهارمحال و بختیاری", en: "Chaharmahal and Bakhtiari", count: 220, martyrs: [] },
+    { name: "آذربایجان شرقی", en: "East Azerbaijan", count: 450, martyrs: [] },
+    { name: "آذربایجان غربی", en: "West Azerbaijan", count: 300, martyrs: [] },
+    { name: "فارس", en: "Fars", count: 600, martyrs: [] },
+    { name: "گیلان", en: "Gilan", count: 2500, martyrs: [] },
+    { name: "گلستان", en: "Golestan", count: 400, martyrs: [] },
+    { name: "همدان", en: "Hamadan", count: 180, martyrs: [] },
+    { name: "هرمزگان", en: "Hormozgan", count: 250, martyrs: [] },
+    { name: "ایلام", en: "Ilam", count: 300, martyrs: [] },
+    { name: "اصفهان", en: "Isfahan", count: 2800, martyrs: [] },
+    { name: "کرمان", en: "Kerman", count: 120, martyrs: [] },
+    { name: "کرمانشاه", en: "Kermanshah", count: 1800, martyrs: [] },
+    { name: "خوزستان", en: "Khuzestan", count: 900, martyrs: [] },
+    { name: "کهگیلویه و بویراحمد", en: "Kohgiluyeh and Boyer-Ahmad", count: 350, martyrs: [] },
+    { name: "کردستان", en: "Kurdistan", count: 700, martyrs: [] },
+    { name: "لرستان", en: "Lorestan", count: 500, martyrs: [] },
+    { name: "مرکزی", en: "Markazi", count: 600, martyrs: [] },
+    { name: "مازندران", en: "Mazandaran", count: 800, martyrs: [] },
+    { name: "قزوین", en: "Qazvin", count: 400, martyrs: [] },
+    { name: "قم", en: "Qom", count: 300, martyrs: [] },
+    { name: "سمنان", en: "Semnan", count: 120, martyrs: [] },
+    { name: "سیستان و بلوچستان", en: "Sistan and Baluchestan", count: 500, martyrs: [] },
+    { name: "خراسان شمالی", en: "North Khorasan", count: 200, martyrs: [] },
+    { name: "خراسان رضوی", en: "Razavi Khorasan", count: 2500, martyrs: [] },
+    { name: "خراسان جنوبی", en: "South Khorasan", count: 100, martyrs: [] },
+    { name: "تهران", en: "Tehran", count: 8500, martyrs: [] },
+    { name: "یزد", en: "Yazd", count: 150, martyrs: [] },
+    { name: "زنجان", en: "Zanjan", count: 180, martyrs: [] }
+  ]
+};
+
+let currentLang = localStorage.getItem('selectedLang') || 'fa';
+
+function selectLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('selectedLang', lang);
+  applyLanguage();
+  document.getElementById('lang-splash').classList.add('hidden');
+  setTimeout(() => document.getElementById('lang-splash').style.display = 'none', 600);
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  localStorage.setItem('selectedLang', currentLang);
+  applyLanguage();
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLang;
+  document.body.classList.toggle('en', currentLang === 'en');
+  document.body.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+  document.querySelector('.lang-toggle').textContent = currentLang === 'fa' ? 'English' : 'فارسی';
+  updateTexts();
+  renderProvinces();
+}
+
+function updateTexts() {
+  document.querySelectorAll('[data-fa]').forEach(el => {
+    el.textContent = currentLang === 'fa' ? el.dataset.fa : el.dataset.en;
+  });
+  const search = document.getElementById('search');
+  search.placeholder = currentLang === 'fa' ? search.dataset.faPlaceholder : search.dataset.enPlaceholder;
+}
+
+function renderProvinces() {
+  const grid = document.getElementById('provinces');
+  grid.innerHTML = '';
+  data.provinces.forEach(prov => {
+    const card = document.createElement('div');
+    card.className = 'province-card';
+    card.innerHTML = `
+      <div class="count-badge">${prov.count}</div>
+      <h3>${currentLang === 'fa' ? prov.name : prov.en}</h3>
+    `;
+    card.onclick = () => showMartyrs(prov);
+    grid.appendChild(card);
+  });
+}
+
+function showMartyrs(prov) {
+  const list = document.getElementById('martyrs-list');
+  const container = document.getElementById('martyrs-container');
+  const title = document.getElementById('province-title');
+  title.textContent = currentLang === 'fa' 
+    ? `شهدای استان ${prov.name} (${prov.count} نفر)` 
+    : `Martyrs of ${prov.en} Province (${prov.count})`;
+
+  container.innerHTML = '';
+  const term = document.getElementById('search').value.toLowerCase();
+  const filtered = prov.martyrs.filter(m => {
+    if (!term) return true;
+    return (currentLang === 'fa' ? m.name : (m.en || m.name)).toLowerCase().includes(term);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = currentLang === 'fa' ? '<p>اطلاعاتی موجود نیست یا جستجو نتیجه‌ای نداشت.</p>' : '<p>No data or no search results.</p>';
+  } else {
+    filtered.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'martyr';
+      div.innerHTML = `
+        <img src="${m.photo}" alt="${currentLang === 'fa' ? m.name : (m.en || m.name)}" onerror="this.src='https://via.placeholder.com/140?text=${currentLang==='fa'?'شهید':'Martyr'}'">
+        <div class="martyr-info">
+          <h3 class="martyr-name">${currentLang === 'fa' ? m.name : (m.en || m.name)}</h3>
+          <p class="martyr-caption">${m.caption || (currentLang === 'fa' ? 'کشته شده در اعتراضات ۱۴۰۴-۱۴۰۵' : 'Killed during 2026 protests')}</p>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+  list.style.display = 'block';
+  list.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('search').addEventListener('input', () => {
+  const title = document.getElementById('province-title').textContent;
+  if (title) {
+    const prov = data.provinces.find(p => title.includes(currentLang === 'fa' ? p.name : p.en));
+    if (prov) showMartyrs(prov);
+  }
+});
+
+// شروع
+if (localStorage.getItem('selectedLang')) {
+  applyLanguage();
+  document.getElementById('lang-splash').style.display = 'none';
+}
+renderProvinces();
+updateTexts();
+</script>
+</body>
+</html>
